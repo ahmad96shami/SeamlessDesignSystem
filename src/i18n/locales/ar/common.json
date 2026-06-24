@@ -1,4 +1,23 @@
 {
+  "nav": {
+    "dashboard": "الرئيسية",
+    "customers": "العملاء",
+    "transactions": "الحركات",
+    "items": "الأصناف",
+    "stock": "المخزون",
+    "routes": "خطط المسارات",
+    "liveMap": "تتبّع السائقين",
+    "reports": "التقارير",
+    "masterData": "البيانات الأساسية",
+    "users": "المستخدمون",
+    "settings": "الإعدادات",
+    "groups": {
+      "transactions": "الحركات",
+      "drivers": "السائقون",
+      "setup": "الإعداد"
+    },
+    "menu": "القائمة"
+  },
   "common": {
     "reset": "إعادة تعيين",
     "apply": "تطبيق",

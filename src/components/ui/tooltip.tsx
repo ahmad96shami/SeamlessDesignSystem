@@ -26,7 +26,7 @@ export const TooltipProvider = TooltipPrimitive.Provider
 export const TooltipTrigger = TooltipPrimitive.Trigger
 
 export function Tooltip({
-  delayDuration = 300,
+  delayDuration = 150,
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Root>) {
   return (

@@ -15,6 +15,7 @@ import {
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select } from '@/components/ui/select'
+import { SearchableSelect } from '@/components/ui/searchable-select'
 import {
   SelectMenu,
   SelectMenuContent,
@@ -64,6 +65,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { SideNavShowcase } from '@/components/layout/SideNavShowcase'
 
 /**
  * Living reference for the Lightspeed Helios design language as adopted onto
@@ -75,6 +77,7 @@ export function DesignSystemPage() {
   const [date, setDate] = useState('2026-06-22')
   const [range, setRange] = useState({ from: '2026-06-01', to: '2026-06-22' })
   const [customer, setCustomer] = useState('')
+  const [searchCustomer, setSearchCustomer] = useState('')
   return (
     <div className="mx-auto max-w-5xl space-y-10 pb-16">
       <header className="space-y-1">
@@ -244,6 +247,26 @@ export function DesignSystemPage() {
                 </SelectMenuGroup>
               </SelectMenuContent>
             </SelectMenu>
+          </div>
+          <div className="grid gap-1.5">
+            <Label htmlFor="ds-searchable">Searchable select</Label>
+            <SearchableSelect
+              id="ds-searchable"
+              value={searchCustomer}
+              onValueChange={setSearchCustomer}
+              placeholder="اختر عميلًا… / search a customer"
+              searchPlaceholder="ابحث بالاسم… / search by name"
+              aria-label="Searchable select"
+            >
+              <option value="">اختر… / choose</option>
+              <option value="nour">بقالة النور</option>
+              <option value="baraka">متجر البركة</option>
+              <option value="amal">مينى ماركت الأمل</option>
+              <option value="salam">مؤسسة السلام للتجارة</option>
+              <option value="rayan" disabled>
+                شركة الريان (موقوف)
+              </option>
+            </SearchableSelect>
           </div>
           <div className="grid gap-1.5">
             <Label htmlFor="ds-textarea">Textarea</Label>
@@ -498,6 +521,16 @@ export function DesignSystemPage() {
               ))}
             </div>
           </div>
+        </Panel>
+      </Section>
+
+      {/* ------------------------------------------------------------ Navigation */}
+      <Section
+        title="App Side Nav"
+        description="Product navigation rail: an icon strip that expands on hover, role-aware entries, and in-menu group drawers (Transactions / Drivers / Setup). Switch the role to see entries filter."
+      >
+        <Panel>
+          <SideNavShowcase />
         </Panel>
       </Section>
     </div>

@@ -1,4 +1,23 @@
 {
+  "nav": {
+    "dashboard": "Dashboard",
+    "customers": "Customers",
+    "transactions": "Transactions",
+    "items": "Items",
+    "stock": "Inventory",
+    "routes": "Route Plans",
+    "liveMap": "Driver Tracking",
+    "reports": "Reports",
+    "masterData": "Master data",
+    "users": "Users",
+    "settings": "Settings",
+    "groups": {
+      "transactions": "Transactions",
+      "drivers": "Drivers",
+      "setup": "Setup"
+    },
+    "menu": "Menu"
+  },
   "common": {
     "reset": "Reset",
     "apply": "Apply",

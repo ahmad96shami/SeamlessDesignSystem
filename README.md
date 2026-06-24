@@ -10,7 +10,8 @@ The app renders a single **design-system showcase page** — the living referenc
 - **Tailwind CSS v4** via `@tailwindcss/vite` (no JS config — tokens live in `src/index.css`)
 - **Radix UI** primitives, **lucide-react** icons, **sonner** toasts
 - **react-day-picker** + **date-fns** (date picker), **@tanstack/react-table** (data table)
-- **zustand** (theme + language store), **i18next** / **react-i18next** (RTL + bilingual labels)
+- **react-router-dom** (the App Side Nav: NavLink active states + group navigation)
+- **zustand** (theme + language + role store), **i18next** / **react-i18next** (RTL + bilingual labels)
 
 ## Scripts
 
@@ -32,7 +33,8 @@ src/
 ├── components/
 │   ├── ui/                   # the design-system primitives (button, card, dialog, select, …)
 │   ├── data-table/           # server-driven DataTable (tanstack)
-│   └── layout/               # showcase header (theme + direction toggles)
+│   └── layout/               # AppSidebar (product nav rail), showcase header, side-nav showcase
+├── config/nav.ts             # the nav tree (role-gated, icon-driven)
 └── pages/DesignSystemPage.tsx  # the single showcase page
 ```
 

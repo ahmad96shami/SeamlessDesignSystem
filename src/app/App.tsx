@@ -3,6 +3,7 @@ import { DirectionProvider } from '@radix-ui/react-direction'
 import { useTranslation } from 'react-i18next'
 import { dirFor, useUiStore } from '@/stores/uiStore'
 import { Toaster } from '@/components/ui/sonner'
+import { TooltipProvider } from '@/components/ui/tooltip'
 import { ShowcaseHeader } from '@/components/layout/ShowcaseHeader'
 import { DesignSystemPage } from '@/pages/DesignSystemPage'
 
@@ -17,13 +18,15 @@ export function App() {
 
   return (
     <DirectionProvider dir={dirFor(language)}>
-      <div className="min-h-screen bg-background text-foreground">
-        <ShowcaseHeader />
-        <main className="px-4 py-8 sm:px-6 lg:px-8">
-          <DesignSystemPage />
-        </main>
-      </div>
-      <Toaster />
+      <TooltipProvider delayDuration={150} skipDelayDuration={300}>
+        <div className="min-h-screen bg-background text-foreground">
+          <ShowcaseHeader />
+          <main className="px-4 py-8 sm:px-6 lg:px-8">
+            <DesignSystemPage />
+          </main>
+        </div>
+        <Toaster />
+      </TooltipProvider>
     </DirectionProvider>
   )
 }
