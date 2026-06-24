@@ -1,0 +1,27 @@
+{
+  "common": {
+    "reset": "Reset",
+    "apply": "Apply",
+    "select": "Select…",
+    "searchPlaceholder": "Search…",
+    "noResults": "No results",
+    "search": "Search"
+  },
+  "grid": {
+    "empty": "No data",
+    "rowsPerPage": "Rows per page",
+    "pageOf": "Page {{page}} of {{pages}}",
+    "total": "Total: {{count}}",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "states": {
+    "loading": "Loading…",
+    "error": "Something went wrong"
+  },
+  "actions": {
+    "retry": "Retry",
+    "language": "Language",
+    "theme": "Theme"
+  }
+}

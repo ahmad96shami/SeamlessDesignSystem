@@ -1,0 +1,598 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================================
+   Lightspeed Helios — design tokens (v46.1.0, "unified" theme)
+   Source: @lightspeed/design-system-tokens (scss/_unified-theme-light|dark.scss)
+   The raw palette is exposed as --ls-color-* (8-digit hex, kept verbatim).
+   shadcn semantic aliases below are bridged onto these tokens, so every
+   existing primitive (bg-primary, text-foreground, border, ring, …) is
+   re-skinned to Helios automatically. Dark mode only overrides the raw
+   palette — the aliases reference the same token names and auto-adapt.
+   ========================================================================== */
+
+:root {
+  /* --- bg: neutral --- */
+  --ls-color-bg-neutral-inert-softer: #F1F2F7FF;
+  --ls-color-bg-neutral-inert-soft: #D6D7DCFF;
+  --ls-color-bg-neutral-inert-default: #B1B1B5FF;
+  --ls-color-bg-neutral-sunken: #E3E4E9FF;
+  --ls-color-bg-neutral-backdrop: #F1F2F7FF;
+  --ls-color-bg-neutral-edge: #E3E4E9FF;
+  --ls-color-bg-neutral-top: #FFFFFFFF;
+  --ls-color-bg-neutral-topmost: #FFFFFFFF;
+  --ls-color-bg-neutral-inverted-backdrop: #161619FF;
+  --ls-color-bg-neutral-inverted-top: #242427FF;
+  --ls-color-bg-neutral-dark-soft: #29292CFF;
+  --ls-color-bg-neutral-dark-default: #1E1E21FF;
+  --ls-color-bg-neutral-dark-strong: #161619FF;
+  /* --- bg: go (brand) --- */
+  --ls-color-bg-go-highlight-default: #B9C8FC29;
+  --ls-color-bg-go-highlight-strong: #869DFF29;
+  --ls-color-bg-go-soft: #4E58FDFF;
+  --ls-color-bg-go-default: #3A1AFEFF;
+  --ls-color-bg-go-strong: #2B13C7FF;
+  /* --- bg: success --- */
+  --ls-color-bg-success-highlight-default: #80E38429;
+  --ls-color-bg-success-highlight-strong: #31BC5429;
+  --ls-color-bg-success-soft: #158731FF;
+  --ls-color-bg-success-default: #126A27FF;
+  --ls-color-bg-success-strong: #094F10FF;
+  /* --- bg: no (danger) --- */
+  --ls-color-bg-no-highlight-default: #FFB8AD29;
+  --ls-color-bg-no-highlight-strong: #FF796A29;
+  --ls-color-bg-no-soft: #D3202FFF;
+  --ls-color-bg-no-default: #AA2128FF;
+  --ls-color-bg-no-strong: #801617FF;
+  /* --- bg: warning --- */
+  --ls-color-bg-warning-soft: #A95F22FF;
+  --ls-color-bg-warning-default: #854D25FF;
+  --ls-color-bg-warning-strong: #693A1BFF;
+  --ls-color-bg-warning-highlight-default: #F7BE7729;
+  --ls-color-bg-warning-highlight-strong: #EE861629;
+  /* --- bg: ai --- */
+  --ls-color-bg-ai-soft: #A633CCFF;
+  --ls-color-bg-ai-default: #8824A9FF;
+  --ls-color-bg-ai-strong: #680E84FF;
+  --ls-color-bg-ai-highlight-default: #E7B2FC29;
+  --ls-color-bg-ai-highlight-strong: #D575F929;
+  /* --- bg: supplementary (info) --- */
+  --ls-color-bg-supplementary-soft: #5177A2FF;
+  --ls-color-bg-supplementary-default: #365B85FF;
+  --ls-color-bg-supplementary-strong: #193F66FF;
+  --ls-color-bg-supplementary-highlight-default: #B1CDEE29;
+  --ls-color-bg-supplementary-highlight-strong: #80A8D529;
+  /* --- overlays --- */
+  --ls-color-overlay-neutral-soft: #0000000D;
+  --ls-color-overlay-neutral-strong: #00000080;
+  --ls-color-overlay-neutral-inverted-strong: #FFFFFF80;
+  /* --- fg: neutral --- */
+  --ls-color-fg-neutral-soft: #525256FF;
+  --ls-color-fg-neutral-default: #1E1E21FF;
+  --ls-color-fg-neutral-inert-soft: #A4A4A8FF;
+  --ls-color-fg-neutral-inert-default: #98989CFF;
+  --ls-color-fg-neutral-dark-soft: #525256FF;
+  --ls-color-fg-neutral-dark-default: #1E1E21FF;
+  --ls-color-fg-neutral-inverted-soft: #E3E4E9FF;
+  --ls-color-fg-neutral-inverted-default: #FFFFFFFF;
+  --ls-color-fg-neutral-ondark-inert-soft: #808084FF;
+  --ls-color-fg-neutral-ondark-inert-default: #98989CFF;
+  --ls-color-fg-neutral-ondark-soft: #E3E4E9FF;
+  --ls-color-fg-neutral-ondark-default: #FFFFFFFF;
+  /* --- fg: go --- */
+  --ls-color-fg-go-soft: #4E58FDFF;
+  --ls-color-fg-go-default: #3217E3FF;
+  --ls-color-fg-go-strong: #1E0796FF;
+  --ls-color-fg-go-ondark-soft: #768EFDFF;
+  --ls-color-fg-go-ondark-default: #A9BBFCFF;
+  --ls-color-fg-go-ondark-strong: #B9C8FCFF;
+  /* --- fg: success --- */
+  --ls-color-fg-success-soft: #158731FF;
+  --ls-color-fg-success-default: #0F5C16FF;
+  --ls-color-fg-success-strong: #083A0CFF;
+  /* --- fg: warning --- */
+  --ls-color-fg-warning-soft: #A95F22FF;
+  --ls-color-fg-warning-default: #79421DFF;
+  --ls-color-fg-warning-strong: #4F270CFF;
+  /* --- fg: no (danger) --- */
+  --ls-color-fg-no-soft: #D3202FFF;
+  --ls-color-fg-no-default: #941C1EFF;
+  --ls-color-fg-no-strong: #621512FF;
+  /* --- fg: ai --- */
+  --ls-color-fg-ai-soft: #A633CCFF;
+  --ls-color-fg-ai-default: #771695FF;
+  --ls-color-fg-ai-strong: #4F0664FF;
+  --ls-color-fg-ai-ondark-soft: #CB62F2FF;
+  --ls-color-fg-ai-ondark-default: #E3A0FDFF;
+  --ls-color-fg-ai-ondark-strong: #E7B2FCFF;
+  /* --- fg: supplementary --- */
+  --ls-color-fg-supplementary-soft: #3C6996;
+  --ls-color-fg-supplementary-default: #32577D;
+  --ls-color-fg-supplementary-strong: #284563;
+  /* --- borders --- */
+  --ls-color-border-neutral-soft: #E3E4E9FF;
+  --ls-color-border-neutral-strong: #C9CACFFF;
+  --ls-color-border-neutral-stronger: #8C8C90FF;
+  --ls-color-border-neutral-inverted-soft: #333337FF;
+  --ls-color-border-neutral-inverted-strong: #525256FF;
+  --ls-color-border-neutral-inverted-stronger: #8C8C90FF;
+  --ls-color-border-neutral-ondark-soft: #48484CFF;
+  --ls-color-border-neutral-ondark-strong: #69696DFF;
+  --ls-color-border-neutral-ondark-stronger: #8C8C90FF;
+  --ls-color-border-go-soft: #586CFEFF;
+  --ls-color-border-go-default: #4142FDFF;
+  --ls-color-border-go-strong: #3217E3FF;
+  --ls-color-border-success-soft: #069638FF;
+  --ls-color-border-success-default: #0B7628FF;
+  --ls-color-border-success-strong: #0F5C16FF;
+  --ls-color-border-warning-soft: #BC6620FF;
+  --ls-color-border-warning-default: #965726FF;
+  --ls-color-border-warning-strong: #79421DFF;
+  --ls-color-border-no-soft: #EA2F37FF;
+  --ls-color-border-no-default: #C01D27FF;
+  --ls-color-border-no-strong: #941C1EFF;
+  --ls-color-border-ai-soft: #B440DCFF;
+  --ls-color-border-ai-default: #982ABBFF;
+  --ls-color-border-ai-strong: #771695FF;
+  --ls-color-border-supplementary-soft: #5C83AFFF;
+  --ls-color-border-supplementary-default: #466C96FF;
+  --ls-color-border-supplementary-strong: #264B73FF;
+
+  /* --- Helios radii (px scalars from @lightspeed/design-system-css) --- */
+  --radius: 5px; /* card / popover */
+  --radius-control: 4px; /* button / input */
+
+  /* ========================================================================
+     shadcn semantic aliases → Helios tokens (defined once; dark auto-adapts)
+     ====================================================================== */
+  --background: var(--ls-color-bg-neutral-backdrop);
+  --foreground: var(--ls-color-fg-neutral-default);
+  --card: var(--ls-color-bg-neutral-top);
+  --card-foreground: var(--ls-color-fg-neutral-default);
+  --popover: var(--ls-color-bg-neutral-topmost);
+  --popover-foreground: var(--ls-color-fg-neutral-default);
+  --primary: var(--ls-color-bg-go-default);
+  --primary-foreground: #FFFFFF;
+  --secondary: var(--ls-color-bg-neutral-inert-softer);
+  --secondary-foreground: var(--ls-color-fg-neutral-default);
+  --muted: var(--ls-color-bg-neutral-edge);
+  --muted-foreground: var(--ls-color-fg-neutral-soft);
+  --accent: var(--ls-color-bg-neutral-inert-soft);
+  --accent-foreground: var(--ls-color-fg-neutral-default);
+  --destructive: var(--ls-color-bg-no-soft);
+  --destructive-foreground: #FFFFFF;
+  --border: var(--ls-color-border-neutral-soft);
+  --input: var(--ls-color-border-neutral-strong);
+  --ring: var(--ls-color-border-go-default);
+  --sidebar: var(--ls-color-bg-neutral-top);
+  --sidebar-foreground: var(--ls-color-fg-neutral-default);
+  --sidebar-border: var(--ls-color-border-neutral-soft);
+  --sidebar-accent: var(--ls-color-bg-neutral-inert-softer);
+  --sidebar-accent-foreground: var(--ls-color-fg-go-default);
+
+  /* Arabic display font for the RTL layout — fixed to Almarai app-wide.
+     Lato first keeps Latin text/numerals in Lato; Arabic glyphs fall to Almarai. */
+  --font-arabic: "Lato", "Almarai", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+
+  /* Helios app chrome (App Header + Side Nav) — ALWAYS dark, independent of the page
+     light/dark toggle (the alias bridge only re-resolves when .dark is on <html>, so the
+     chrome can't reuse it). Sourced from the dark neutral palette above. */
+  --chrome-bg: #1E1E21; /* neutral-edge (dark) — sidenav + header surface */
+  --chrome-hover: #2A2A2E; /* subtle raised surface on hover */
+  --chrome-active: #2F2F32; /* neutral-topmost (dark) — active nav item */
+  --chrome-foreground: #E3E4E9; /* fg-neutral-default (dark) — text + icons */
+  --chrome-muted: #98989C; /* fg-neutral-ondark-inert — muted labels / section titles */
+  --chrome-border: #333337; /* border-neutral-soft (dark) — dividers */
+  --chrome-accent: #586CFE; /* border-go-default (dark) — Go active indicator */
+}
+
+/* Dark mode: override only the raw palette — aliases re-resolve automatically */
+.dark {
+  --ls-color-bg-neutral-inert-softer: #333337FF;
+  --ls-color-bg-neutral-inert-soft: #3D3D41FF;
+  --ls-color-bg-neutral-inert-default: #48484CFF;
+  --ls-color-bg-neutral-sunken: #060608FF;
+  --ls-color-bg-neutral-backdrop: #161619FF;
+  --ls-color-bg-neutral-edge: #1E1E21FF;
+  --ls-color-bg-neutral-top: #242427FF;
+  --ls-color-bg-neutral-topmost: #2F2F32FF;
+  --ls-color-bg-neutral-inverted-backdrop: #F1F2F7FF;
+  --ls-color-bg-neutral-inverted-top: #FFFFFFFF;
+  --ls-color-bg-neutral-dark-soft: #1E1E21FF;
+  --ls-color-bg-neutral-dark-default: #000000FF;
+  --ls-color-bg-neutral-dark-strong: #000000FF;
+  --ls-color-bg-go-highlight-default: #869DFF29;
+  --ls-color-bg-go-highlight-strong: #B9C8FC29;
+  --ls-color-bg-go-soft: #4E58FDFF;
+  --ls-color-bg-go-default: #3A1AFEFF;
+  --ls-color-bg-go-strong: #2B13C7FF;
+  --ls-color-bg-success-highlight-default: #31BC5429;
+  --ls-color-bg-success-highlight-strong: #80E38429;
+  --ls-color-bg-success-soft: #158731FF;
+  --ls-color-bg-success-default: #126A27FF;
+  --ls-color-bg-success-strong: #094F10FF;
+  --ls-color-bg-no-highlight-default: #FF796A29;
+  --ls-color-bg-no-highlight-strong: #FFB8AD29;
+  --ls-color-bg-no-soft: #D3202FFF;
+  --ls-color-bg-no-default: #AA2128FF;
+  --ls-color-bg-no-strong: #801617FF;
+  --ls-color-bg-warning-soft: #A95F22FF;
+  --ls-color-bg-warning-default: #854D25FF;
+  --ls-color-bg-warning-strong: #693A1BFF;
+  --ls-color-bg-warning-highlight-default: #EE861629;
+  --ls-color-bg-warning-highlight-strong: #F7BE7729;
+  --ls-color-bg-ai-soft: #A633CCFF;
+  --ls-color-bg-ai-default: #8824A9FF;
+  --ls-color-bg-ai-strong: #680E84FF;
+  --ls-color-bg-ai-highlight-default: #D575F929;
+  --ls-color-bg-ai-highlight-strong: #E7B2FC29;
+  --ls-color-bg-supplementary-soft: #5177A2FF;
+  --ls-color-bg-supplementary-default: #365B85FF;
+  --ls-color-bg-supplementary-strong: #193F66FF;
+  --ls-color-bg-supplementary-highlight-default: #80A8D529;
+  --ls-color-bg-supplementary-highlight-strong: #B1CDEE29;
+  --ls-color-overlay-neutral-soft: #FFFFFF1F;
+  --ls-color-overlay-neutral-strong: #00000080;
+  --ls-color-overlay-neutral-inverted-strong: #00000080;
+  --ls-color-fg-neutral-soft: #BEBEC3FF;
+  --ls-color-fg-neutral-default: #E3E4E9FF;
+  --ls-color-fg-neutral-inert-soft: #747478FF;
+  --ls-color-fg-neutral-inert-default: #808084FF;
+  --ls-color-fg-neutral-dark-soft: #525256FF;
+  --ls-color-fg-neutral-dark-default: #1E1E21FF;
+  --ls-color-fg-neutral-inverted-soft: #3D3D41FF;
+  --ls-color-fg-neutral-inverted-default: #29292CFF;
+  --ls-color-fg-neutral-ondark-inert-soft: #808084FF;
+  --ls-color-fg-neutral-ondark-inert-default: #98989CFF;
+  --ls-color-fg-neutral-ondark-soft: #E3E4E9FF;
+  --ls-color-fg-neutral-ondark-default: #FFFFFFFF;
+  --ls-color-fg-go-soft: #768EFDFF;
+  --ls-color-fg-go-default: #A9BBFCFF;
+  --ls-color-fg-go-strong: #B9C8FCFF;
+  --ls-color-fg-go-ondark-soft: #768EFDFF;
+  --ls-color-fg-go-ondark-default: #A9BBFCFF;
+  --ls-color-fg-go-ondark-strong: #B9C8FCFF;
+  --ls-color-fg-success-soft: #20AE45FF;
+  --ls-color-fg-success-default: #65D573FF;
+  --ls-color-fg-success-strong: #80E384FF;
+  --ls-color-fg-warning-soft: #E17914FF;
+  --ls-color-fg-warning-default: #F7AC55FF;
+  --ls-color-fg-warning-strong: #F7BE77FF;
+  --ls-color-fg-no-soft: #F96053FF;
+  --ls-color-fg-no-default: #FFA597FF;
+  --ls-color-fg-no-strong: #FFB8ADFF;
+  --ls-color-fg-ai-soft: #CB62F2FF;
+  --ls-color-fg-ai-default: #E3A0FDFF;
+  --ls-color-fg-ai-strong: #E7B2FCFF;
+  --ls-color-fg-ai-ondark-soft: #CB62F2FF;
+  --ls-color-fg-ai-ondark-default: #E3A0FDFF;
+  --ls-color-fg-ai-ondark-strong: #E7B2FCFF;
+  --ls-color-fg-supplementary-soft: #3C6996;
+  --ls-color-fg-supplementary-default: #5B83AC;
+  --ls-color-fg-supplementary-strong: #284563;
+  --ls-color-border-neutral-soft: #333337FF;
+  --ls-color-border-neutral-strong: #525256FF;
+  --ls-color-border-neutral-stronger: #8C8C90FF;
+  --ls-color-border-neutral-inverted-soft: #E3E4E9FF;
+  --ls-color-border-neutral-inverted-strong: #C9CACFFF;
+  --ls-color-border-neutral-inverted-stronger: #8C8C90FF;
+  --ls-color-border-neutral-ondark-soft: #48484CFF;
+  --ls-color-border-neutral-ondark-strong: #69696DFF;
+  --ls-color-border-neutral-ondark-stronger: #8C8C90FF;
+  --ls-color-border-go-soft: #4142FDFF;
+  --ls-color-border-go-default: #586CFEFF;
+  --ls-color-border-go-strong: #869DFFFF;
+  --ls-color-border-success-soft: #0B7628FF;
+  --ls-color-border-success-default: #069638FF;
+  --ls-color-border-success-strong: #31BC54FF;
+  --ls-color-border-warning-soft: #965726FF;
+  --ls-color-border-warning-default: #BC6620FF;
+  --ls-color-border-warning-strong: #EE8616FF;
+  --ls-color-border-no-soft: #C01D27FF;
+  --ls-color-border-no-default: #EA2F37FF;
+  --ls-color-border-no-strong: #FF796AFF;
+  --ls-color-border-ai-soft: #982ABBFF;
+  --ls-color-border-ai-default: #B440DCFF;
+  --ls-color-border-ai-strong: #D575F9FF;
+  --ls-color-border-supplementary-soft: #466C96FF;
+  --ls-color-border-supplementary-default: #5C83AFFF;
+  --ls-color-border-supplementary-strong: #80A8D5FF;
+}
+
+@theme inline {
+  /* Helios radii — buttons/inputs 4px, cards/popovers 5px, pill 9999px */
+  --radius-sm: 3px;
+  --radius-md: var(--radius-control); /* 4px */
+  --radius-lg: var(--radius); /* 5px */
+  --radius-xl: 6px;
+
+  /* Helios elevation — flat by default; soft, large blurs for raised layers */
+  --shadow-2xs: 0 1px 1px 0 var(--ls-color-overlay-neutral-soft);
+  --shadow-xs: 0 1px 2px 0 var(--ls-color-overlay-neutral-soft);
+  --shadow-sm: 0 1px 2px 0 var(--ls-color-overlay-neutral-soft);
+  --shadow-md: 0 4px 12px -2px var(--ls-color-overlay-neutral-soft);
+  --shadow-lg: 0 10px 24px -4px var(--ls-color-overlay-neutral-strong);
+  --shadow-xl: 0 16px 40px -8px var(--ls-color-overlay-neutral-strong);
+
+  /* shadcn semantic aliases */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+
+  /* Helios status color families — solid / on-solid / subtle tint / readable / border.
+     Usage: bg-go / text-go-foreground (solid), bg-go-subtle text-go border-go (tinted). */
+  --color-go: var(--ls-color-bg-go-default);
+  --color-go-foreground: #FFFFFF;
+  --color-go-subtle: var(--ls-color-bg-go-highlight-default);
+  --color-go-border: var(--ls-color-border-go-soft);
+
+  --color-success: var(--ls-color-bg-success-soft);
+  --color-success-foreground: #FFFFFF;
+  --color-success-subtle: var(--ls-color-bg-success-highlight-default);
+  --color-success-border: var(--ls-color-border-success-soft);
+
+  --color-warning: var(--ls-color-bg-warning-soft);
+  --color-warning-foreground: #FFFFFF;
+  --color-warning-subtle: var(--ls-color-bg-warning-highlight-default);
+  --color-warning-border: var(--ls-color-border-warning-soft);
+
+  --color-danger: var(--ls-color-bg-no-soft);
+  --color-danger-foreground: #FFFFFF;
+  --color-danger-subtle: var(--ls-color-bg-no-highlight-default);
+  --color-danger-border: var(--ls-color-border-no-soft);
+
+  --color-info: var(--ls-color-bg-supplementary-soft);
+  --color-info-foreground: #FFFFFF;
+  --color-info-subtle: var(--ls-color-bg-supplementary-highlight-default);
+  --color-info-border: var(--ls-color-border-supplementary-soft);
+
+  --color-ai: var(--ls-color-bg-ai-soft);
+  --color-ai-foreground: #FFFFFF;
+  --color-ai-subtle: var(--ls-color-bg-ai-highlight-default);
+  --color-ai-border: var(--ls-color-border-ai-soft);
+
+  /* Always-dark app chrome utilities (bg-chrome, text-chrome-foreground, …) */
+  --color-chrome: var(--chrome-bg);
+  --color-chrome-hover: var(--chrome-hover);
+  --color-chrome-active: var(--chrome-active);
+  --color-chrome-foreground: var(--chrome-foreground);
+  --color-chrome-muted: var(--chrome-muted);
+  --color-chrome-border: var(--chrome-border);
+  --color-chrome-accent: var(--chrome-accent);
+
+  /* Helios type — Lato (Latin) with Cairo Arabic fallback for RTL; Fira Mono */
+  --font-sans: "Lato", "Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-mono: "Fira Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* Arabic layout uses the selectable display font (chosen family first so Latin
+     digits match the Arabic text); everything inherits from body. */
+  [dir="rtl"] body {
+    font-family: var(--font-arabic);
+  }
+  /* Every enabled button shows the hand cursor on hover (covers raw <button>s,
+     the Button primitive, dropdown/dialog triggers, etc.). Disabled buttons keep
+     the default arrow. Anchors styled as buttons are already pointer by default. */
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Almarai's glyph ink descends ~6px below the baseline at 14px, but the font
+   *declares* only ~3px of descent, so its descenders overshoot their own metrics.
+   The Tailwind text-sm line-height (1.25rem ≈ 20px) — and even `normal`, which
+   resolves to the Lato-driven ~17px box — reserve too little room below the
+   baseline, so the input's line-box clips the descenders (worst at ≤100% zoom;
+   higher zoom hides it behind extra device pixels). A line-height of 1.8 gives
+   the line-box ~7px below the baseline — enough to contain Almarai's ink — while
+   still fitting a 40px (and down to ~36px) control. Scoped to RTL so LTR/Lato
+   keeps its tighter line-height; kept unlayered so it beats the text-sm utility. */
+[dir="rtl"] :is(input, textarea, select),
+[dir="rtl"] :is(input, textarea, select)::placeholder {
+  line-height: 1.8;
+}
+
+/* Fields that force LTR content (phone, price, qty, barcode, English names…) set
+   dir="ltr" so the glyphs read left-to-right — but on an input that also flips
+   text-align:start to the LEFT, leaving Latin text/numbers flush-left and out of step
+   with the right-aligned Arabic form. Keep the LTR order, but pull the text (and its
+   placeholder) back to the right edge to match the layout. */
+[dir="rtl"] :is(input, textarea)[dir="ltr"],
+[dir="rtl"] :is(input, textarea)[dir="ltr"]::placeholder {
+  text-align: right;
+}
+
+/* Helios native-select chevron — double caret (chevrons-up-down), RTL-aware
+   (pairs with `appearance-none` + inline-end padding) */
+.ls-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23808084' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 15 5 5 5-5'/%3E%3Cpath d='m7 9 5-5 5 5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+}
+[dir="rtl"] .ls-select {
+  background-position: left 0.75rem center;
+}
+
+/* Dialog scroll shadows — a soft lens (radial ellipse) anchored at the header/footer
+   inner edge: tallest at the horizontal centre, tapering toward the left/right sides.
+   Darkest at the anchored edge, fading away into the body. */
+.dlg-scroll-shadow-top {
+  background-image: radial-gradient(75% 100% at 50% 0%, rgb(0 0 0 / 0.18), transparent 70%);
+}
+.dlg-scroll-shadow-bottom {
+  background-image: radial-gradient(75% 100% at 50% 100%, rgb(0 0 0 / 0.18), transparent 70%);
+}
+.dark .dlg-scroll-shadow-top {
+  background-image: radial-gradient(75% 100% at 50% 0%, rgb(255 255 255 / 0.12), transparent 70%);
+}
+.dark .dlg-scroll-shadow-bottom {
+  background-image: radial-gradient(75% 100% at 50% 100%, rgb(255 255 255 / 0.12), transparent 70%);
+}
+
+/* ============================================================================
+   Helios Toast — Sonner restyle.
+   Sonner injects its own <style> at the END of <head> (after this file), so on
+   equal specificity it would win. Every rule below is scoped under
+   `[data-sonner-toaster]` to out-rank Sonner's selectors by specificity — that
+   way no `!important` is needed. Coloring is keyed off Sonner's `data-type`
+   (richColors is OFF in sonner.tsx): each status sets the --toast-* custom
+   props that the base rule consumes. Tints use color-mix over --popover so they
+   stay opaque (toasts float over arbitrary content) and adapt to dark mode.
+   ========================================================================== */
+/* Neutral defaults — colored statuses override the --toast-* vars further down.
+   NB: child rules below carry `[data-styled='true']` so they reach specificity
+   (0,4,0) and out-rank Sonner's own `[data-sonner-toast][data-styled='true']
+   [data-*]` rules (0,3,0), which load after this file. */
+[data-sonner-toaster] [data-sonner-toast] {
+  --toast-bg: var(--popover);
+  --toast-border: var(--border);
+  --toast-title: var(--foreground);
+  --toast-icon: var(--muted-foreground);
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-styled='true'] {
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  padding-inline-end: 44px; /* leave room for the dismiss button */
+  /* Sonner pins `--width` inline on the <ol>, so set the width directly here
+     (this rule out-ranks Sonner's `width: var(--width)`); cap to the viewport on
+     narrow screens. */
+  width: min(400px, calc(100vw - 2rem));
+  background: var(--toast-bg);
+  border: 1px solid var(--toast-border);
+  color: var(--foreground);
+  border-radius: 8px;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Status-colored icon, top-aligned with the title. */
+[data-sonner-toaster] [data-sonner-toast][data-styled='true'] [data-icon] {
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0 0;
+  color: var(--toast-icon);
+}
+[data-sonner-toaster] [data-sonner-toast][data-styled='true'] [data-icon] > svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Title in the status color; description always neutral/muted. */
+[data-sonner-toaster] [data-sonner-toast][data-styled='true'] [data-content] {
+  gap: 2px;
+}
+[data-sonner-toaster] [data-sonner-toast][data-styled='true'] [data-title] {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--toast-title);
+}
+[data-sonner-toaster] [data-sonner-toast][data-styled='true'] [data-description] {
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+}
+
+/* Dismiss: a plain X pinned to the inline-end (flips in RTL), no chrome until hover.
+   Only logical inset props are set (no physical left/right) so they don't clobber
+   each other; at (0,4,0) they beat Sonner's physical left/right (0,3,0). */
+[data-sonner-toaster] [data-sonner-toast][data-styled='true'] [data-close-button] {
+  inset-inline-end: 12px;
+  inset-inline-start: auto;
+  top: 12px;
+  height: 24px;
+  width: 24px;
+  border: none;
+  background: transparent;
+  color: var(--muted-foreground);
+  border-radius: 6px;
+  opacity: 0.7;
+  transform: none;
+  transition: opacity 150ms ease, background 150ms ease, color 150ms ease;
+}
+[data-sonner-toaster] [data-sonner-toast][data-styled='true'] [data-close-button]:hover {
+  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+  color: var(--foreground);
+  opacity: 1;
+}
+[data-sonner-toaster] [data-sonner-toast][data-styled='true'] [data-close-button] > svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Inline action, as a compact Helios-style button in the status color. */
+[data-sonner-toaster] [data-sonner-toast][data-styled='true'] [data-button] {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 12px;
+  background: var(--toast-title);
+  color: var(--popover);
+}
+
+/* --- Status palettes (icon + title = readable status color; bg/border = soft tint) --- */
+[data-sonner-toaster] [data-sonner-toast][data-type='success'] {
+  --toast-title: var(--ls-color-border-success-default);
+  --toast-icon: var(--ls-color-border-success-default);
+  --toast-bg: color-mix(in srgb, var(--ls-color-bg-success-soft) 8%, var(--popover));
+  --toast-border: color-mix(in srgb, var(--ls-color-bg-success-soft) 26%, var(--popover));
+}
+[data-sonner-toaster] [data-sonner-toast][data-type='error'] {
+  --toast-title: var(--ls-color-border-no-default);
+  --toast-icon: var(--ls-color-border-no-default);
+  --toast-bg: color-mix(in srgb, var(--ls-color-bg-no-soft) 8%, var(--popover));
+  --toast-border: color-mix(in srgb, var(--ls-color-bg-no-soft) 26%, var(--popover));
+}
+[data-sonner-toaster] [data-sonner-toast][data-type='warning'] {
+  --toast-title: var(--ls-color-border-warning-default);
+  --toast-icon: var(--ls-color-border-warning-default);
+  --toast-bg: color-mix(in srgb, var(--ls-color-bg-warning-soft) 10%, var(--popover));
+  --toast-border: color-mix(in srgb, var(--ls-color-bg-warning-soft) 28%, var(--popover));
+}
+[data-sonner-toaster] [data-sonner-toast][data-type='info'] {
+  --toast-title: var(--ls-color-border-supplementary-default);
+  --toast-icon: var(--ls-color-border-supplementary-default);
+  --toast-bg: color-mix(in srgb, var(--ls-color-bg-supplementary-soft) 10%, var(--popover));
+  --toast-border: color-mix(in srgb, var(--ls-color-bg-supplementary-soft) 28%, var(--popover));
+}

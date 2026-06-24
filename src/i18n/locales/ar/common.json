@@ -1,0 +1,27 @@
+{
+  "common": {
+    "reset": "إعادة تعيين",
+    "apply": "تطبيق",
+    "select": "اختر…",
+    "searchPlaceholder": "ابحث…",
+    "noResults": "لا توجد نتائج",
+    "search": "بحث"
+  },
+  "grid": {
+    "empty": "لا توجد بيانات",
+    "rowsPerPage": "عدد الصفوف",
+    "pageOf": "صفحة {{page}} من {{pages}}",
+    "total": "الإجمالي: {{count}}",
+    "previous": "السابق",
+    "next": "التالي"
+  },
+  "states": {
+    "loading": "جارٍ التحميل…",
+    "error": "حدث خطأ ما"
+  },
+  "actions": {
+    "retry": "إعادة المحاولة",
+    "language": "اللغة",
+    "theme": "السمة"
+  }
+}
