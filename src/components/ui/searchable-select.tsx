@@ -191,7 +191,11 @@ export const SearchableSelect = React.forwardRef<HTMLButtonElement, SearchableSe
           disabled={disabled}
           className={cn(
             'flex h-10 w-full items-center justify-between gap-2 rounded-md border border-input bg-card pe-2 ps-3 text-sm transition-colors',
-            'focus-visible:outline-none focus-visible:border-[var(--ls-color-border-go-default)] focus-visible:ring-2 focus-visible:ring-ring/30',
+            // Keyboard focus shows the ring via focus-visible; a mouse click that opens the panel
+            // does NOT trigger focus-visible (and focus then moves to the search box), so mirror
+            // the Go border + ring while the panel is open.
+            'focus-visible:outline-none focus-visible:border-[var(--ls-color-border-go-default)] focus-visible:[box-shadow:var(--ls-focus-ring)]',
+            'data-[state=open]:border-[var(--ls-color-border-go-default)] data-[state=open]:[box-shadow:var(--ls-focus-ring)]',
             'disabled:cursor-not-allowed disabled:opacity-50',
             'aria-[invalid=true]:border-[var(--ls-color-border-no-default)]',
             className,

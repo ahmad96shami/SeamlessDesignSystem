@@ -24,7 +24,10 @@ const toWire = (d: Date) => format(d, WIRE)
 const triggerClass = (placeholder: boolean, invalid?: boolean) =>
   cn(
     'flex h-10 w-full items-center justify-between gap-2 rounded-md border border-input bg-card px-3 text-sm transition-colors',
-    'focus-visible:outline-none focus-visible:border-[var(--ls-color-border-go-default)] focus-visible:ring-2 focus-visible:ring-ring/30',
+    // Keyboard focus shows the ring via focus-visible; clicking to open a popover does NOT
+    // trigger focus-visible, so mirror the same Go border + ring while the panel is open.
+    'focus-visible:outline-none focus-visible:border-[var(--ls-color-border-go-default)] focus-visible:[box-shadow:var(--ls-focus-ring)]',
+    'data-[state=open]:border-[var(--ls-color-border-go-default)] data-[state=open]:[box-shadow:var(--ls-focus-ring)]',
     'disabled:cursor-not-allowed disabled:opacity-50',
     invalid && 'border-[var(--ls-color-border-no-default)]',
     placeholder && 'text-muted-foreground',

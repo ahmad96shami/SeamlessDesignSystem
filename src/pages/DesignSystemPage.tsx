@@ -39,6 +39,7 @@ import {
 } from '@/components/ui/table'
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -337,12 +338,49 @@ export function DesignSystemPage() {
         </div>
       </Section>
 
-      {/* ------------------------------------------------------- Overlays / feedback */}
-      <Section title="Overlays & feedback" description="Dialog, alert dialog, dropdown, toasts, skeleton.">
+      {/* --------------------------------------------------------------- Dialog */}
+      <Section
+        title="Dialog"
+        description="Centered modal with a header and footer pinned to the top/bottom of the panel. When the body overflows, soft scroll-shadows fade in just under the header and just above the footer — and fade back out once you reach that end. They stay flush (no shadow) whenever the content fits."
+      >
         <Panel className="flex flex-wrap items-center gap-3">
+          {/* Long body → the header & footer pin and the scroll-shadows show. */}
           <Dialog>
             <DialogTrigger asChild>
-              <Button variant="outline">Open dialog</Button>
+              <Button>Scrolling dialog</Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>تعديل العميل / Edit customer</DialogTitle>
+                <DialogDescription>
+                  Scroll the body — a shadow appears under this header and above the footer.
+                </DialogDescription>
+              </DialogHeader>
+              <div className="grid gap-4 py-2">
+                {DIALOG_FIELDS.map((f) => (
+                  <div key={f.id} className="grid gap-1.5">
+                    <Label htmlFor={f.id}>{f.label}</Label>
+                    <Input id={f.id} placeholder={f.placeholder} />
+                  </div>
+                ))}
+                <div className="grid gap-1.5">
+                  <Label htmlFor="ds-dlg-notes">ملاحظات / Notes</Label>
+                  <Textarea id="ds-dlg-notes" placeholder="…" />
+                </div>
+              </div>
+              <DialogFooter className="gap-2">
+                <DialogClose asChild>
+                  <Button variant="outline">Cancel</Button>
+                </DialogClose>
+                <Button>Save changes</Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+
+          {/* Short body → fits without scrolling, so the bars sit flush with no shadow. */}
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button variant="outline">Short dialog</Button>
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
@@ -351,16 +389,24 @@ export function DesignSystemPage() {
                   Helios elevation — soft large shadow on a flat surface.
                 </DialogDescription>
               </DialogHeader>
-              <div className="grid gap-1.5">
+              <div className="grid gap-1.5 py-2">
                 <Label htmlFor="ds-dlg">Name</Label>
                 <Input id="ds-dlg" placeholder="…" />
               </div>
               <DialogFooter className="gap-2">
+                <DialogClose asChild>
+                  <Button variant="outline">Cancel</Button>
+                </DialogClose>
                 <Button>Save</Button>
               </DialogFooter>
             </DialogContent>
           </Dialog>
+        </Panel>
+      </Section>
 
+      {/* ------------------------------------------------------- Overlays / feedback */}
+      <Section title="Overlays & feedback" description="Alert dialog, dropdown, toasts, skeleton.">
+        <Panel className="flex flex-wrap items-center gap-3">
           <AlertDialog>
             <AlertDialogTrigger asChild>
               <Button variant="destructive">
@@ -628,6 +674,21 @@ const SEMANTIC: ReadonlyArray<readonly [string, string]> = [
   ['bg-accent text-accent-foreground', 'accent'],
   ['bg-destructive text-destructive-foreground', 'destructive'],
   ['bg-popover text-popover-foreground border border-border', 'popover'],
+]
+
+// A realistic, long form body so the dialog overflows — the only way to see the
+// sticky header/footer pin and the scroll-shadows fade in/out at the edges.
+const DIALOG_FIELDS: ReadonlyArray<{ id: string; label: string; placeholder: string }> = [
+  { id: 'ds-dlg-name', label: 'اسم العميل / Customer name', placeholder: 'بقالة النور' },
+  { id: 'ds-dlg-phone', label: 'الهاتف / Phone', placeholder: '05xxxxxxxx' },
+  { id: 'ds-dlg-email', label: 'البريد الإلكتروني / Email', placeholder: 'name@example.com' },
+  { id: 'ds-dlg-vat', label: 'الرقم الضريبي / VAT number', placeholder: '3000xxxxxxxxxx3' },
+  { id: 'ds-dlg-cr', label: 'السجل التجاري / CR number', placeholder: '101xxxxxxx' },
+  { id: 'ds-dlg-address', label: 'العنوان / Address', placeholder: 'الرياض، حي…' },
+  { id: 'ds-dlg-city', label: 'المدينة / City', placeholder: 'الرياض' },
+  { id: 'ds-dlg-limit', label: 'حد الائتمان / Credit limit', placeholder: '10,000.00' },
+  { id: 'ds-dlg-terms', label: 'مدة السداد / Payment terms (days)', placeholder: '30' },
+  { id: 'ds-dlg-contact', label: 'مسؤول التواصل / Contact person', placeholder: 'أحمد' },
 ]
 
 const RADII: ReadonlyArray<readonly [string, string]> = [

@@ -35,7 +35,10 @@ export const SelectMenuTrigger = React.forwardRef<
         // i.e. the left side in RTL). Lower pe-* to nudge the chevron closer to that edge.
         'flex h-10 w-full items-center justify-between gap-2 rounded-md border border-input bg-card pe-2 ps-3 text-sm transition-colors',
         '[&>span]:line-clamp-1 [&>span]:text-start data-[placeholder]:text-muted-foreground',
-        'focus-visible:outline-none focus-visible:border-[var(--ls-color-border-go-default)] focus-visible:ring-2 focus-visible:ring-ring/30',
+        // Keyboard focus shows the ring via focus-visible; a mouse click that opens the list
+        // does NOT trigger focus-visible, so mirror the Go border + ring while it's open.
+        'focus-visible:outline-none focus-visible:border-[var(--ls-color-border-go-default)] focus-visible:[box-shadow:var(--ls-focus-ring)]',
+        'data-[state=open]:border-[var(--ls-color-border-go-default)] data-[state=open]:[box-shadow:var(--ls-focus-ring)]',
         'disabled:cursor-not-allowed disabled:opacity-50',
         'aria-[invalid=true]:border-[var(--ls-color-border-no-default)]',
         className,

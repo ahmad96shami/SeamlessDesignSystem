@@ -143,6 +143,16 @@
   --radius: 5px; /* card / popover */
   --radius-control: 4px; /* button / input */
 
+  /* Field focus ring (inputs / selects / textareas). Layout-stable: the real
+     border stays 1px, so the first shadow layer paints the *second* px of the
+     go-indigo border (no width change → no text jiggle on focus), and the second
+     layer is the soft 30% glow. References the go-default token, so it re-skins to
+     #586CFE in dark automatically. Tuned in RingLab; tweak here to retune globally.
+     ≈ 2px border + ring-width 1 / blur 2 / opacity 30. */
+  --ls-focus-ring:
+    0 0 0 1px var(--ls-color-border-go-default),
+    0 0 2px 2px color-mix(in srgb, var(--ls-color-border-go-default) 30%, transparent);
+
   /* ========================================================================
      shadcn semantic aliases → Helios tokens (defined once; dark auto-adapts)
      ====================================================================== */
