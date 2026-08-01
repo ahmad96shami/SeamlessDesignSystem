@@ -1,51 +1,29 @@
 # Seamless Design System
 
-A portable React + TypeScript component library implementing the **Seamless POS / Lightspeed Helios** design language. Extracted from the SeamlessGo admin dashboard so the same tokens, primitives, and fonts can be dropped into any new React project.
+A React + TypeScript component library implementing the Helios design language — extracted from the SeamlessGo console so the whole Seamless suite shares one visual language.
 
-The app renders a single **design-system showcase page** — the living reference for every token and primitive. Use the header controls to preview **light/dark** and **RTL (Arabic) / LTR (English)**.
+The repo renders a single showcase page: every token and primitive, with light/dark and RTL (Arabic) / LTR (English) toggles in the header. Distribution is copy-and-own — a consumer copies the primitives it needs and owns them from then on; the shared contract is the token file.
 
-## Tech stack
+## Highlights
 
-- **Vite 6** + **React 19** + **TypeScript** (strict, bundler resolution, `@/*` path alias)
-- **Tailwind CSS v4** via `@tailwindcss/vite` (no JS config — tokens live in `src/index.css`)
-- **Radix UI** primitives, **lucide-react** icons, **sonner** toasts
-- **react-day-picker** + **date-fns** (date picker), **@tanstack/react-table** (data table)
-- **react-router-dom** (the App Side Nav: NavLink active states + group navigation)
-- **zustand** (theme + language + role store), **i18next** / **react-i18next** (RTL + bilingual labels)
+- ~30 primitives, each rendered in light/dark and RTL/LTR states
+- Design tokens as CSS variables in one stylesheet (`src/index.css`) — retheming is a one-file edit
+- Arabic-first: RTL flows through Radix `DirectionProvider`, with bilingual labels via i18next
 
-## Scripts
+## Stack
+
+Vite · React · TypeScript (strict) · Tailwind CSS v4 · Radix UI · zustand · i18next
+
+## Run it
 
 ```bash
 npm install
-npm run dev        # start the showcase at http://localhost:5173
-npm run build      # tsc -b && vite build
-npm run typecheck  # tsc -b
+npm run dev   # showcase at http://localhost:5173
 ```
 
-## What's inside
+## Using it in another project
 
-```
-src/
-├── index.css                 # Helios design tokens (--ls-color-*), shadcn bridge, fonts, radii, shadows
-├── lib/cn.ts                 # className merge helper (clsx + tailwind-merge)
-├── stores/uiStore.ts         # theme (light/dark) + language (ar/en → rtl/ltr), persisted
-├── i18n/                     # minimal bilingual strings the primitives render
-├── components/
-│   ├── ui/                   # the design-system primitives (button, card, dialog, select, …)
-│   ├── data-table/           # server-driven DataTable (tanstack)
-│   └── layout/               # AppSidebar (product nav rail), showcase header, side-nav showcase
-├── config/nav.ts             # the nav tree (role-gated, icon-driven)
-└── pages/DesignSystemPage.tsx  # the single showcase page
-```
-
-## Porting into another project
-
-1. Copy `src/index.css` and wire it into your entry (`import './index.css'`) — it carries the full token palette, the shadcn semantic bridge, radii, shadows, and the Sonner restyle. Load **Lato**, **Almarai**, and **Fira Mono** (see `index.html`).
+1. Copy `src/index.css` (tokens, shadcn bridge, radii, shadows) and load the Lato, Almarai and Fira Mono fonts (see `index.html`).
 2. Copy `src/lib/cn.ts` and the `@/*` path alias (`vite.config.ts` + `tsconfig.app.json`).
-3. Copy the `src/components/ui/*` primitives you need. Two depend on app context:
-   - `date-picker.tsx` + `sonner.tsx` read `@/stores/uiStore` (theme + language).
-   - `date-picker.tsx`, `searchable-select.tsx`, and `DataTable.tsx` use `react-i18next`.
-   Provide an equivalent `uiStore` + i18n namespace (see `src/stores` and `src/i18n`), or inline those few values.
-4. Wrap your app in Radix `DirectionProvider` (see `src/app/App.tsx`) so RTL flows through the primitives.
-
-The colors, type, radii, and elevation are all driven by CSS variables, so re-theming is a token edit — no component changes.
+3. Copy the primitives you need from `src/components/ui/` — `date-picker`, `sonner`, `searchable-select` and `DataTable` expect a `uiStore` and an i18n namespace (see `src/stores`, `src/i18n`).
+4. Wrap the app in Radix `DirectionProvider` so RTL flows through the primitives.
