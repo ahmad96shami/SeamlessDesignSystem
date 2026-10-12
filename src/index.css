@@ -461,6 +461,17 @@
   background-position: left 0.75rem center;
 }
 
+/* Native <select> dropdowns render their <option> list with a platform-default
+   surface — gray on many Linux/Chrome setups — instead of inheriting the field's
+   white. Repaint the options to the popover surface so the list matches the rest
+   of the system: white in light, the dark topmost surface in dark. Covers both the
+   form `.ls-select` and the date-picker month/year dropdowns. (Honored by Chrome/
+   Firefox; Safari ignores <option> colors and keeps its own native menu.) */
+select option {
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+}
+
 /* Dialog scroll shadows — a soft lens (radial ellipse) anchored at the header/footer
    inner edge: tallest at the horizontal centre, tapering toward the left/right sides.
    Darkest at the anchored edge, fading away into the body. */
